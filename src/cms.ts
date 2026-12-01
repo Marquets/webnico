@@ -20,3 +20,10 @@ export function useAjustes() {
   const digits = ajustes.telefono.replace(/\D/g, "");
   return { ...ajustes, tel: `tel:+${digits}`, whatsapp: `https://wa.me/${digits}` };
 }
+
+/**
+ * In the admin TinaCloud rewrites `/sesiones/x.jpg` to `https://assets.tina.io/<id>/sesiones/x.jpg`, which it never
+ * synced, so photos are always served from the site itself.
+ * shortcut: a photo just uploaded in the admin shows in the preview only after the next deploy.
+ */
+export const localPhoto = (src: string | null | undefined) => src?.replace(/^https:\/\/assets\.tina\.io\/[^/]+/, "") ?? "";

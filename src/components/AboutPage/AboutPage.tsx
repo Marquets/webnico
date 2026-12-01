@@ -3,7 +3,7 @@ import { BrandMark } from "../BrandMark/BrandMark";
 import { SiteFooter } from "../SiteFooter/SiteFooter";
 import { SiteNav } from "../SiteNav/SiteNav";
 import { StoryDialog, type Story } from "../StoryDialog/StoryDialog";
-import { tinaField, useAjustes, useContent } from "../../cms";
+import { localPhoto, tinaField, useAjustes, useContent } from "../../cms";
 import sobreMi from "../../../content/sobreMi.json";
 import { SobreMiDocument, type SobreMiQuery } from "../../../tina/__generated__/types";
 import styles from "./AboutPage.module.css";
@@ -50,7 +50,7 @@ export function AboutPage() {
           </div>
           <div
             className={styles.photo}
-            style={{ "--photo": `url(${franja1?.foto})` } as CSSProperties}
+            style={{ "--photo": `url(${localPhoto(franja1?.foto)})` } as CSSProperties}
             data-tina-field={tinaField(franja1, "foto")}
           />
         </section>
@@ -68,7 +68,7 @@ export function AboutPage() {
         <section className={`${styles.band} ${styles.peach}`}>
           <div
             className={styles.photo}
-            style={{ "--photo": `url(${franja3?.foto})` } as CSSProperties}
+            style={{ "--photo": `url(${localPhoto(franja3?.foto)})` } as CSSProperties}
             data-tina-field={tinaField(franja3, "foto")}
           />
           <div className={styles.text}>
@@ -79,7 +79,7 @@ export function AboutPage() {
                   key={i}
                   type="button"
                   className={styles.bubble}
-                  style={{ "--photo": `url(${story.foto})` } as CSSProperties}
+                  style={{ "--photo": `url(${localPhoto(story.foto)})` } as CSSProperties}
                   onClick={openFrom(story)}
                   data-tina-field={tinaField(story)}
                 >

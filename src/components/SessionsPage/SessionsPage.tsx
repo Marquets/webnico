@@ -3,7 +3,7 @@ import { BrandMark } from "../BrandMark/BrandMark";
 import { SiteFooter } from "../SiteFooter/SiteFooter";
 import { SiteNav } from "../SiteNav/SiteNav";
 import { StoryDialog, type Story } from "../StoryDialog/StoryDialog";
-import { tinaField, useContent } from "../../cms";
+import { localPhoto, tinaField, useContent } from "../../cms";
 import sesiones from "../../../content/sesiones.json";
 import { SesionesDocument, type SesionesQuery } from "../../../tina/__generated__/types";
 import styles from "./SessionsPage.module.css";
@@ -87,7 +87,7 @@ export function SessionsPage() {
               key={index}
               type="button"
               className={styles.tile}
-              style={{ "--photo": `url(${tile.foto})`, "--col": index % 3 } as CSSProperties}
+              style={{ "--photo": `url(${localPhoto(tile.foto)})`, "--col": index % 3 } as CSSProperties}
               onClick={openFrom(tile)}
               data-reveal
               data-tina-field={tinaField(tile)}
