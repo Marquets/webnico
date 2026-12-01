@@ -2,12 +2,12 @@ import type { CSSProperties, ReactNode } from "react";
 import { BrandMark } from "../BrandMark/BrandMark";
 import { SiteFooter } from "../SiteFooter/SiteFooter";
 import { SiteNav } from "../SiteNav/SiteNav";
+import { tinaField, useAjustes, useContent } from "../../cms";
+import contacto from "../../../content/contacto.json";
+import { ContactoDocument, type ContactoQuery } from "../../../tina/__generated__/types";
 import styles from "./ContactPage.module.css";
 
-const PHONE = "+34 679 667 357";
-const TEL = "tel:+34679667357";
-const WHATSAPP = "https://wa.me/34679667357";
-const EMAIL = "nicoaguileravelasco@gmail.com";
+const DATA = { contacto } as unknown as ContactoQuery;
 
 /** One terracotta tile of the floor; `n` picks which of the nine slices of Nico's photo it is. */
 function Tile({ n, children }: { n: number; children?: ReactNode }) {
@@ -22,6 +22,10 @@ function Tile({ n, children }: { n: number; children?: ReactNode }) {
 }
 
 export function ContactPage() {
+  const page = useContent(ContactoDocument, "contacto.json", DATA).contacto;
+  const { escribimos, vemos } = page;
+  const { telefono, tel, whatsapp, email } = useAjustes();
+
   return (
     <div className={styles.page}>
       <SiteNav light current="/contacto/" />
@@ -31,37 +35,41 @@ export function ContactPage() {
       <main>
         <header className={styles.hero}>
           <h1 className="visually-hidden">Contacto</h1>
-          <p className={styles.motto}>Cualquier camino empieza con un primer paso</p>
+          <p className={styles.motto} data-tina-field={tinaField(page, "lema")}>
+            {page.lema}
+          </p>
         </header>
 
         <div className={styles.floor}>
           <Tile n={1} />
           <Tile n={2}>
-            <p className={styles.intro}>Puedes elegir la manera que mejor te convenga para contactar conmigo</p>
+            <p className={styles.intro} data-tina-field={tinaField(page, "intro")}>
+              {page.intro}
+            </p>
           </Tile>
           <Tile n={3} />
 
           <Tile n={4}>
             <section className={styles.way} aria-labelledby="llamamos">
-              <h2 id="llamamos" className={styles.wayTitle}>
-                Nos llamamos
+              <h2 id="llamamos" className={styles.wayTitle} data-tina-field={tinaField(page, "llamamos")}>
+                {page.llamamos}
               </h2>
-              <a className={styles.action} href={TEL}>
-                {PHONE}
+              <a className={styles.action} href={tel}>
+                {telefono}
               </a>
             </section>
           </Tile>
           <Tile n={5}>
             <section className={styles.way} aria-labelledby="escribimos">
-              <h2 id="escribimos" className={styles.wayTitle}>
-                Nos escribimos
+              <h2 id="escribimos" className={styles.wayTitle} data-tina-field={tinaField(escribimos, "titulo")}>
+                {escribimos?.titulo}
               </h2>
-              <p>Escríbeme un mensaje por whatsapp o por email</p>
+              <p data-tina-field={tinaField(escribimos, "texto")}>{escribimos?.texto}</p>
               <div className={styles.actions}>
-                <a className={styles.action} href={WHATSAPP} target="_blank" rel="noreferrer">
+                <a className={styles.action} href={whatsapp} target="_blank" rel="noreferrer">
                   WhatsApp
                 </a>
-                <a className={styles.action} href={`mailto:${EMAIL}`}>
+                <a className={styles.action} href={`mailto:${email}`}>
                   Email
                 </a>
               </div>
@@ -69,17 +77,18 @@ export function ContactPage() {
           </Tile>
           <Tile n={6}>
             <section className={styles.way} aria-labelledby="vemos">
-              <h2 id="vemos" className={styles.wayTitle}>
-                Nos vemos
+              <h2 id="vemos" className={styles.wayTitle} data-tina-field={tinaField(vemos, "titulo")}>
+                {vemos?.titulo}
               </h2>
-              <p>Te ofrezco una primera videollamada gratuita</p>
+              <p data-tina-field={tinaField(vemos, "texto")}>{vemos?.texto}</p>
               <a
                 className={styles.action}
-                href={`${WHATSAPP}?text=${encodeURIComponent("Hola Nico, me gustaría reservar la primera videollamada gratuita.")}`}
+                href={`${whatsapp}?text=${encodeURIComponent(vemos?.mensaje ?? "")}`}
                 target="_blank"
                 rel="noreferrer"
+                data-tina-field={tinaField(vemos, "boton")}
               >
-                Reservar
+                {vemos?.boton}
               </a>
             </section>
           </Tile>

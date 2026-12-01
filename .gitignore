@@ -4,3 +4,7 @@ dist
 .DS_Store
 # Material en bruto (fotos originales, docx, tipografía): 40 MB, se queda solo en local
 Web Nico/
+# TinaCMS: se regeneran con `tinacms dev` / `tinacms build`
+.env
+public/admin
+tina/__generated__

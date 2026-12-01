@@ -1,0 +1,15 @@
+{
+  "lema": "Cualquier camino empieza con un primer paso",
+  "intro": "Puedes elegir la manera que mejor te convenga para contactar conmigo",
+  "llamamos": "Nos llamamos",
+  "escribimos": {
+    "titulo": "Nos escribimos",
+    "texto": "Escríbeme un mensaje por whatsapp o por email"
+  },
+  "vemos": {
+    "titulo": "Nos vemos",
+    "texto": "Te ofrezco una primera videollamada gratuita",
+    "boton": "Reservar",
+    "mensaje": "Hola Nico, me gustaría reservar la primera videollamada gratuita."
+  }
+}

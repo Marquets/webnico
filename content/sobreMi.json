@@ -1,0 +1,62 @@
+{
+  "lema": "Entré en esto del desarrollo personal por necesidad y me quedé por el amor que descubrí dentro de mí.",
+  "franja1": {
+    "parrafos": [
+      { "texto": "Llevaba varios años viviendo alejado de mí mismo cuando un día, la vida me hizo un regalo: tuve un ataque de ansiedad. Fue el detonante que me llevó, casi sin darme cuenta, a emprender un apasionante camino de autoconocimiento y transformación que seguiré recorriendo toda mi vida." },
+      { "texto": "En ese momento entendí que no podía seguir viviendo mi vida como lo estaba haciendo. Busqué ayuda y empecé a trabajar con una psicóloga. Aprendí a reconocer mis emociones, mis patrones de pensamiento y a desarrollar herramientas para gestionar todo eso." },
+      { "texto": "Poco después, en marzo de 2020, la vida nos impuso una parada obligatoria. Tuve la suerte de poder irme al campo, donde pasé toda la pandemia viviendo solo, rodeado de silencio, de animales y de naturaleza. Fue en ese contexto donde empecé a cultivar con mayor profundidad mi interés por el autoconocimiento y el desarrollo personal." }
+    ],
+    "foto": "/sobre-mi/nico-taza.jpg"
+  },
+  "franja2": {
+    "antes": [
+      { "texto": "Descubrí la Terapia Transpersonal casi por casualidad, cuando decidí asistir a un retiro que despertó mi curiosidad. Era el primero al que iba, pero algo en su propuesta resonó profundamente conmigo: no prometía soluciones mágicas ni respuestas absolutas, sino una invitación a estar presente, sin expectativas ni juicios." }
+    ],
+    "cita": "El lema del retiro era: «Para, siente y a ver qué pasa».",
+    "despues": [
+      { "texto": "Me conmovió descubrir que nadie estaba por encima de nadie. No había expertos con todas las respuestas ni personas más avanzadas que otras; todos compartíamos el mismo camino de aprendizaje y descubrimiento." },
+      { "texto": "Sentí que esa forma de comprender al ser humano y de acompañar los procesos personales era justo la perspectiva que llevaba tiempo buscando." },
+      { "texto": "A partir de ahí inicié un proceso terapéutico con un terapeuta transpersonal. Desde las primeras sesiones comencé a descubrir aspectos de mí mismo a los que nunca antes había tenido acceso. Esta mirada empezó muy pronto a traducirse en cambios reales en aspectos esenciales de mi vida que llevaban años estancados." },
+      { "texto": "Con el tiempo fui construyendo una relación mucho más amable, consciente y proactiva conmigo mismo y con la vida. Lo que durante años había sentido como una carga empezó a transformarse en una oportunidad de crecimiento y aprendizaje. Hoy comprendo que muchas de las dificultades que atravesamos pueden convertirse en grandes oportunidades para nuestro desarrollo." }
+    ]
+  },
+  "franja3": {
+    "foto": "/sobre-mi/nico-puerta.jpg",
+    "parrafos": [
+      { "texto": "Todo lo aprendido a lo largo de mi propio proceso, unido al deseo de seguir profundizando en este camino, me llevó a dar el paso de formarme como Terapeuta Transpersonal. Decidí cursar la formación de tres años de Especialista en Terapia Transpersonal en la Escuela de Desarrollo Transpersonal Española (EDTe), en colaboración con la UEMC." },
+      { "texto": "A día de hoy, he encontrado mi vocación en el acompañamiento terapéutico." },
+      { "texto": "Me apasiona y me nutre profundamente crear espacios en los que personas que están atravesando momentos de crisis, de cambio, o están experimentando alguna dificultad que no están logrando resolver puedan darse la oportunidad de mirar su situación con amabilidad, con perspectiva, sin juicio." },
+      { "texto": "También me honra profundamente compartir estos espacios de presencia con personas que se atreven a mirar lo que les duele y que están dispuestas a cambiar lo que está en su mano para vivir una vida más plena." }
+    ]
+  },
+  "burbujas": [
+    {
+      "titulo": "¿Cuál es mi talento?",
+      "foto": "/sobre-mi/agua-luz-circulo.jpg",
+      "cuerpo": [
+        { "tipo": "parrafo", "texto": "Mi talento consiste en convertir lo complejo en algo sencillo, claro y práctico." },
+        { "tipo": "parrafo", "texto": "Acompaño a personas a comprender mejor lo que están viviendo, a poner su energía donde realmente importa y a transformar las experiencias difíciles en oportunidades de aprendizaje y crecimiento." }
+      ]
+    },
+    {
+      "titulo": "¿Cuál es el valor que aporto?",
+      "foto": "/sobre-mi/luz-arte.jpg",
+      "cuerpo": [
+        { "tipo": "subtitulo", "texto": "1. Creo un espacio en el que no necesitas ser diferente para empezar a cambiar." },
+        { "tipo": "parrafo", "texto": "No se trata de arreglarte, se trata de:" },
+        { "tipo": "lista", "elementos": ["reconocer la realidad", "mirar sin juicio", "descubrir tus capacidades", "desarrollar nuevos recursos"] },
+        { "tipo": "subtitulo", "texto": "2. Traduzco ideas profundas a algo muy práctico." },
+        { "tipo": "parrafo", "texto": "Aunque hablemos de sentimientos, de consciencia, de presencia, de aceptación... la terapia que ofrezco es rotundamente práctica. No nos vamos a centrar en conceptos filosóficos, sino en preguntas como:" },
+        { "tipo": "lista", "elementos": ["¿Cómo te relacionas con esto?", "¿Qué depende de ti?", "¿Qué puedes hacer ahora?"] },
+        { "tipo": "subtitulo", "texto": "3. No acompaño desde la superioridad." },
+        { "tipo": "parrafo", "texto": "No estoy aquí porque sepa más que tú. Ambos estamos recorriendo el mismo camino de aprendizaje hacia una forma de vivir más consciente. Como llevo algunos años caminando, hay algunos tramos que ya he transitado y de los que he podido aprender." },
+        { "tipo": "parrafo", "texto": "Hubo un momento en el que el sufrimiento ocupaba gran parte de mi vida. Con el tiempo aprendí a relacionarme con él de otra manera y a transformarlo en una oportunidad para crecer. Ese aprendizaje no me convirtió en alguien que \"ya llegó\", sino en alguien que sigue caminando con más herramientas y más conciencia." },
+        { "tipo": "subtitulo", "texto": "4. Sé reconocer el potencial que se esconde detrás del sufrimiento." },
+        { "tipo": "parrafo", "texto": "Entender la diferencia entre el dolor y el sufrimiento es una de las claves de este viaje hacia una vida más consciente. El dolor es inevitable y puede ser profundamente transformador, mientras que gran parte del sufrimiento que experimentamos nace de nuestra relación con ese dolor. El primero no siempre depende de nosotros; el segundo, en gran medida, sí." },
+        { "tipo": "parrafo", "texto": "No se trata de negar el dolor, pero tampoco de convertirlo en nuestro enemigo. Más bien nos toca aprender a aceptarlo para conocerlo y comprender lo que nos está mostrando." },
+        { "tipo": "parrafo", "texto": "El sufrimiento sin embargo, podemos aprender a soltarlo. Pero para ello necesitamos primero reconocerlo. Y es justo ahí dónde reside todo el potencial para desarrollar nuestras capacidades y una nueva actitud frente a la vida." }
+      ]
+    }
+  ],
+  "pregunta": "¿Hablamos?"
+}

@@ -1,29 +1,16 @@
 import { BrandMark } from "../BrandMark/BrandMark";
 import { SiteFooter } from "../SiteFooter/SiteFooter";
 import { SiteNav } from "../SiteNav/SiteNav";
+import { tinaField, useContent } from "../../cms";
+import saberMas from "../../../content/saberMas.json";
+import { SaberMasDocument, type SaberMasQuery } from "../../../tina/__generated__/types";
 import styles from "./ReadingPage.module.css";
 
-// Two movements, as in Nico's text: the difficulty, then what opens up after it.
-const PARTS = [
-  [
-    "Todas y todos estamos expuestos a un montón de dificultades que aparecen en nuestro camino. Cuando llegan a nuestra vida, es normal que podamos sentirnos abrumados, estancados, bloqueados... hay momentos en los que tenemos la impresión de que hemos dejado de avanzar y que simplemente estamos repitiendo los mismos patrones, avanzando en círculos, volviendo una y otra vez a las mismas situaciones.",
-    "A veces dejamos de ver el camino y solo podemos ver las dificultades.",
-    "Es muy fácil pensar que solo nos sentiremos mejor cuando algo cambie de forma radical y nuestra atención se dirige por completo hacia todo aquello que no funciona, tanto a alrededor nuestro como dentro de nosotros mismos.",
-    "Sin darnos cuenta, dedicamos una enorme cantidad de energía a luchar contra aquello que ya está ocurriendo. Y eso nos agota profundamente. Además es precisamente esa lucha la que suele mantener la situación estancada y nos impide evolucionar.",
-  ],
-  [
-    "Estos momentos de crisis, que a menudo nos pueden parecer un callejón sin salida, son en realidad grandes oportunidades de crecimiento, a través de las cuales la vida nos obliga a detenernos, mirar de frente la situación y empezar a cultivar un cambio profundo.",
-    "Cuando empezamos a mirar lo que estamos viviendo con mayor claridad y aprendemos a reconocer la realidad tal y como es, podemos dejar de agotarnos inútilmente intentando controlar todo aquello que no está en nuestra mano.",
-    "Entonces, esa energía que antes gastábamos en resistir, se vuelve disponible y nos permite desarrollar nuevas formas de relacionarnos con la vida, con nosotros mismos y con los demás.",
-    "Lo de afuera cambiará sin duda, a su ritmo. Pero el trabajo empieza por un cambio interno. Lo que de verdad está en nuestra mano es a la vez lo más importante: desde dónde nos estamos relacionando con lo que está sucediendo.",
-    "Aunque quizás no lo sepas, en este momento ya tienes dentro de ti un montón de capacidades disponibles para mejorar tu vida.",
-    "Mi labor consiste en ayudarte a reconocer esas capacidades y a transformarlas en habilidades que puedas poner en práctica en tu día a día.",
-    "Te ofrezco un espacio en el que poder hablar sin prisa y mirar tu situación con perspectiva. Un lugar en el que poder ser tú, tal como eres ahora, sin juicio, y dónde poder desarrollar una relación más amable y consciente contigo.",
-    "Desde ahí, todo lo demás sucede de forma natural.",
-  ],
-];
+const DATA = { saberMas } as unknown as SaberMasQuery;
 
 export function ReadingPage() {
+  const page = useContent(SaberMasDocument, "saberMas.json", DATA).saberMas;
+
   return (
     <div className={styles.page}>
       <SiteNav light />
@@ -33,46 +20,48 @@ export function ReadingPage() {
       <main className={styles.main}>
         <article className={styles.text}>
           <h1 className="visually-hidden">Si quieres saber más</h1>
-          {PARTS.map((part, index) => (
+          {page.partes?.map((part, index) => (
             <div key={index} className={styles.part}>
-              {part.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
+              {part?.parrafos?.map((paragraph, i) => (
+                <p key={i} data-tina-field={tinaField(paragraph, "texto")}>
+                  {paragraph?.texto}
+                </p>
               ))}
             </div>
           ))}
           <section className={styles.part} aria-labelledby="como-son">
-            <h2 id="como-son" className={styles.heading}>
-              ¿Cómo son las sesiones?
+            <h2 id="como-son" className={styles.heading} data-tina-field={tinaField(page, "comoSonTitulo")}>
+              {page.comoSonTitulo}
             </h2>
             <ul className={styles.list}>
-              <li>Duran 1 hora</li>
-              <li>Se hacen online a través de video-llamada</li>
-              <li>Son individuales y totalmente confidenciales</li>
+              {page.comoSon?.map((item, i) => (
+                <li key={i} data-tina-field={tinaField(page, "comoSon", i)}>
+                  {item}
+                </li>
+              ))}
             </ul>
           </section>
           <section className={styles.part} aria-labelledby="tarifas">
-            <h2 id="tarifas" className={styles.heading}>
-              Tarifas
+            <h2 id="tarifas" className={styles.heading} data-tina-field={tinaField(page, "tarifasTitulo")}>
+              {page.tarifasTitulo}
             </h2>
-            <p>Te ofrezco una primera video-llamada de consulta gratuita, sin compromiso.</p>
+            <p data-tina-field={tinaField(page, "tarifasIntro")}>{page.tarifasIntro}</p>
             <dl className={styles.prices}>
-              <div>
-                <dt>Sesión</dt>
-                <dd>50€</dd>
-              </div>
-              <div>
-                <dt>Bono de 4 sesiones</dt>
-                <dd>180€</dd>
-              </div>
+              {page.precios?.map((price, i) => (
+                <div key={i} data-tina-field={tinaField(price)}>
+                  <dt>{price?.concepto}</dt>
+                  <dd>{price?.precio}</dd>
+                </div>
+              ))}
             </dl>
-            <p>Puedes abonarlas por bizum o por transferencia.</p>
+            <p data-tina-field={tinaField(page, "pago")}>{page.pago}</p>
           </section>
           <div className={styles.actions}>
-            <a className={styles.talk} href="/contacto/">
-              Hablemos
+            <a className={styles.talk} href="/contacto/" data-tina-field={tinaField(page, "boton")}>
+              {page.boton}
             </a>
-            <a className={styles.back} href="/sesiones/">
-              Volver a sesiones de terapia
+            <a className={styles.back} href="/sesiones/" data-tina-field={tinaField(page, "enlaceVolver")}>
+              {page.enlaceVolver}
             </a>
           </div>
         </article>

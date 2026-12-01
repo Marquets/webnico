@@ -37,3 +37,17 @@ Empezar por **Sesiones**: es la página con más texto y sirve de prueba antes d
 ## Notas de contenido
 - Los textos de la web son los de `Web Nico/1. WEB POR APARTADOS/*.docx`, con las erratas corregidas.
 - Encuentros está oculta (fuera del menú y del pie, con `noindex`); solo se ve entrando a `/encuentros/`.
+
+## Estado (diciembre 2026)
+Hechos los pasos 1, 2, 3 y 5 en todas las páginas: los textos y fotos están en `content/*.json`, el esquema en `tina/config.ts` y cada página usa `useTina` (clic sobre la web → abre su campo).
+Falta el paso 4: crear el proyecto en TinaCloud y poner `NEXT_PUBLIC_TINA_CLIENT_ID` y `TINA_TOKEN` en Netlify. Hasta entonces `npm run build` falla, porque `tinacms build` necesita esas claves.
+
+### Probar en local
+`tinacms` falla si la ruta del proyecto tiene espacios (`my things`). Hay que pasarle una ruta sin espacios a través de un enlace simbólico:
+
+```bash
+ln -s "$PWD" ~/webnico
+npx tinacms dev --rootPath ~/webnico -c vite
+```
+
+Después abre `http://localhost:5173/admin/index.html`. En modo local, al pulsar «Save» se escriben los JSON de `content/` directamente.

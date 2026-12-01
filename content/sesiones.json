@@ -1,0 +1,383 @@
+{
+  "intro": [
+    {
+      "texto": "Si estás atravesando un momento de crisis es muy probable que sientas emociones desagradables como ansiedad, rabia, tristeza, o sensación de estancamiento o de falta de sentido. Además todo eso suele venir acompañado de un gran cansancio."
+    },
+    {
+      "texto": "Yo me he sentido así durante mucho tiempo y sé lo agobiante y agotador que puede llegar a ser."
+    }
+  ],
+  "destacado": "Por eso quiero que sepas que todo puede empezar a sentirse mucho más sencillo.",
+  "preguntas": [
+    {
+      "titulo": "¿Cómo sé si esto es para mí?",
+      "cuerpo": [
+        {
+          "tipo": "lista",
+          "elementos": [
+            "Si sientes cierta confusión o desorden con respecto a lo que estás viviendo y sintiendo en este momento.",
+            "Si estás atravesando un momento de cambio o de crisis y quieres transitarlo de una manera más amable y consciente.",
+            "Si quieres dejar de mirar tu vida desde el mismo lugar.",
+            "Si te sientes desempoderada/o y quieres coger las riendas de tu vida.",
+            "Si quieres entender por qué sigues repitiendo patrones y haciendo cosas que sabes que no te hacen bien.",
+            "Si estás lidiando con algún tipo de dependencia, ya sea a sustancias, comportamientos o dependencia emocional a personas.",
+            "Si te sientes sin energía y no sabes por qué.",
+            "Si quieres cultivar la libertad de elegir cómo quieres responder.",
+            "Si quieres dedicarte un espacio de plena acogida en el que puedes hablar de lo que estás viviendo sin tener que esconder ninguna parte de ti.",
+            "Si gastas mucha energía analizando tu vida constantemente y tratando de buscar soluciones desde el análisis mental.",
+            "Si quieres estar más a gusto contigo, confiar más en ti y elegir libremente cómo quieres vivir tu vida."
+          ]
+        }
+      ]
+    },
+    {
+      "titulo": "¿Qué me puede aportar?",
+      "cuerpo": [
+        {
+          "tipo": "parrafo",
+          "texto": "Vas a aprender a estar más a gusto contigo y a confiar más en ti."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Vas a dejar de vivir la vida como una lucha y aprender a colaborar con ella."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Las personas que han trabajado conmigo se han encontrado:"
+        },
+        {
+          "tipo": "lista",
+          "elementos": [
+            "Con más energía.",
+            "Sonriendo más.",
+            "Disfrutando de cosas sencillas.",
+            "Estando más presentes.",
+            "Sintiéndose más conectadas con ellas mismas.",
+            "Teniendo relaciones más satisfactorias.",
+            "Tomando decisiones.",
+            "Poniendo límites.",
+            "Cosechando mejores resultados en su vida.",
+            "Dejando de luchar constantemente."
+          ]
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "… y han empezado a experimentar la vida no como una sucesión de obstáculos, sino como algo con lo que se puede colaborar."
+        }
+      ]
+    },
+    {
+      "titulo": "¿Cómo sé si me hace falta ir a terapia?",
+      "cuerpo": [
+        {
+          "tipo": "parrafo",
+          "texto": "Si estás en un momento de crisis, no tienes por qué vivirlo solo ni poder con todo, pide ayuda! Simplemente hablar de lo que te está pasando, sentirte escuchada y comprendida puede ayudarte profundamente a transitar este momento y a vivirlo con más claridad."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Por otro lado, ir a terapia no es algo reservado únicamente a personas que están en lo más hondo del pozo. Es útil para cualquier persona dispuesta a mirarse desde fuera y descubrir nuevas posibilidades para afrontar aquellas cosas que generan tensión en su vida."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "El espacio terapéutico no solamente ayuda a encajar mejor tus \"problemas\" sino que te permite extraer el potencial de aprendizaje que contienen y te permite desarrollarte para entrar en la siguiente etapa de tu vida habiendo aprendido lo que te ofrecía la anterior."
+        }
+      ]
+    }
+  ],
+  "fotos": [
+    {
+      "titulo": "No necesitas arreglarte",
+      "foto": "/sesiones/nico-camisa.jpg",
+      "cuerpo": [
+        {
+          "tipo": "parrafo",
+          "texto": "No tienes que convertirte en otra persona para empezar a cambiar."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "El verdadero cambio empieza cuando dejas de luchar contra quien eres y empiezas a reconocer todo el potencial que tienes disponible."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "No hay nada que arreglar en ti. Solo necesitas darte permiso para cultivar paso a paso la vida que quieres vivir."
+        }
+      ]
+    },
+    {
+      "titulo": "No necesitas esforzarte más",
+      "foto": "/sesiones/rincon-sombra.jpg",
+      "cuerpo": [
+        {
+          "tipo": "parrafo",
+          "texto": "Quizás llevas mucho tiempo esforzándote para cambiar pero acabas volviendo a repetir las mismas situaciones."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Déjame darte una buena noticia: todo puede ser mucho más sencillo de lo que imaginas. No se trata de hacer más, sino de soltar lo que mantiene el problema."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Todo cambia de verdad cuando consigues reconocer aquello que a día de hoy te impide vivir con más tranquilidad y lo atiendes."
+        }
+      ]
+    },
+    {
+      "titulo": "Una nueva mirada lo cambia todo",
+      "foto": "/sesiones/bajo-el-agua.jpg",
+      "cuerpo": [
+        {
+          "tipo": "parrafo",
+          "texto": "Tal vez el cambio que estás buscando no empieza haciendo algo diferente, sino mirando las cosas de otra manera."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Cuando cambia tu forma de ver una situación, aparecen posibilidades que antes no contemplabas."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "A veces, un pequeño cambio de perspectiva puede transformar por completo la forma en que vives lo que está ocurriendo."
+        }
+      ]
+    },
+    {
+      "titulo": "¿Sientes que te falta energía?",
+      "foto": "/sesiones/luz-verde.jpg",
+      "cuerpo": [
+        {
+          "tipo": "parrafo",
+          "texto": "Es muy posible que el problema no esté tanto en cuánta energía tienes, sino en qué la estás gastando."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Imagina que tu energía es una batería totalmente recargada."
+        },
+        {
+          "tipo": "lista",
+          "elementos": [
+            "¿Cuánta gastas dándole vueltas una y otra vez a las mismas ideas?",
+            "¿Cuánta pierdes luchando contra lo que está ocurriendo?",
+            "¿Cuánta consumes intentando cambiar cosas que no dependen de ti?"
+          ]
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "¿Cómo sería tu vida si pudieses recuperar toda esa energía para ponerla al servicio de lo que sí está en tu mano cambiar?"
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Deja de gastar energía luchando contra lo que no puedes controlar y empieza a utilizarla para construir la vida que realmente quieres vivir."
+        }
+      ]
+    },
+    {
+      "titulo": "¿Y si pudieras confiar en ti pase lo que pase?",
+      "foto": "/sesiones/espuma-olas.jpg",
+      "cuerpo": [
+        {
+          "tipo": "parrafo",
+          "texto": "La confianza se cultiva. No nace de poder controlar las circunstancias, sino de saber que eres capaz de responder a ellas de una forma coherente contigo."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "No es \"sé que todo va a salir como yo quiero\". Sino \"sé que, pase lo que pase, voy a poder elegir cómo quiero actuar\"."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Desarrollar esa capacidad de elegir cómo respondes a la vida y adquirir las herramientas para hacerlo es algo que trabajamos en terapia."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Cuanto más confías en tu capacidad para elegir, más aprendes a confiar en ti, pase lo que pase."
+        }
+      ]
+    },
+    {
+      "titulo": "¿Qué significa aceptar algo?",
+      "foto": "/sesiones/nico-retrato.jpg",
+      "cuerpo": [
+        {
+          "tipo": "parrafo",
+          "texto": "Aceptar no es resignarse ni quedarse de brazos cruzados. Tiene que ver con darse espacio y aprender a soltar."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Soltar por un momento nuestra forma rígida de interpretar la realidad: desde la escasez, la separación, la sensación de ataque, la necesidad de juzgar y etiquetar todo lo que ocurre…"
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Para abrirnos a una perspectiva más amplia."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Aceptar no significa que nos guste lo que ocurre ni que tengamos que dejarlo como está. Significa reconocer la realidad tal como es para poder decidir qué hacer con ella."
+        }
+      ]
+    },
+    {
+      "titulo": "Tienes muchos recursos disponibles dentro de ti",
+      "foto": "/sesiones/rincon-hojas.jpg",
+      "cuerpo": [
+        {
+          "tipo": "parrafo",
+          "texto": "Imagina que estás de excursión y llevas una mochila que pesa mucho."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Está llena de cosas, pero no te has parado a mirar lo que contiene."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Sin duda, soltar es uno de los gestos más liberadores que podemos hacer en terapia. Dejamos ir cosas que no nos sirven y que nos impiden avanzar."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Pero no es lo único que hay en la mochila... También hay un montón de capacidades y herramientas útiles."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "El trabajo consiste en soltar lo que nos pesa, pero también en reconocer los recursos que ya tenemos y aprender a utilizarlos en nuestra vida diaria."
+        }
+      ]
+    },
+    {
+      "titulo": "Adicción y dependencias",
+      "foto": "/sesiones/tronco.jpg",
+      "cuerpo": [
+        {
+          "tipo": "parrafo",
+          "texto": "Cuando pensamos en una adicción o en conductas dependientes solemos poner nuestra atención en la sustancia o en la conducta. Sin embargo, eso no es más que el síntoma de algo más profundo."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Mi mirada sobre las dependencias, gracias a mi experiencia personal, se enfoca en lo que hay detrás de ese comportamiento."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "La recuperación empieza cuando eliminamos el consumo, pero no termina ahí. Esa es la puerta de entrada a una nueva manera de estar en el mundo."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Recuperarse de una adicción es una oportunidad profundamente valiosa para desarrollar una relación mucho más satisfactoria con la vida."
+        }
+      ]
+    },
+    {
+      "titulo": "La verdadera libertad es poder elegir",
+      "foto": "/sesiones/ola-oscura.jpg",
+      "cuerpo": [
+        {
+          "tipo": "parrafo",
+          "texto": "Ser libre no depende de poder elegir mis circunstancias ni de hacer siempre lo que me apetece."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Significa poder elegir cómo quiero relacionarme con lo que está pasando. Elegir por ejemplo:"
+        },
+        {
+          "tipo": "lista",
+          "elementos": [
+            "Dónde pongo mi atención",
+            "Qué pensamientos decido alimentar",
+            "Qué relaciones quiero mantener",
+            "Qué decisiones tomo",
+            "Qué límites establezco"
+          ]
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "La verdadera libertad es una decisión interna. Por eso todos tenemos acceso a ella y podemos aprender a cultivarla."
+        }
+      ]
+    },
+    {
+      "titulo": "¿Te crees tus propios pensamientos?",
+      "foto": "/sesiones/olas-lineas.jpg",
+      "cuerpo": [
+        {
+          "tipo": "parrafo",
+          "texto": "Te propongo un juego. Coge un papel y un boli."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Escribe una idea que tengas y que des por cierta."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Ahora hazte esta pregunta: ¿Estoy completamente seguro de que esto es verdad, siempre, sí o sí?"
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Busca los matices, las excepciones, otras formas de verlo. Y observa cómo, quizá, eso que dabas por una verdad absoluta es solo una manera de interpretar la realidad."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Repítelo con todas las ideas que quieras."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Ahora observa tu respiración. Cierra los ojos y siente el aire entrando y saliendo."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Ese flujo de aire no es una idea. ¿Ves la diferencia?"
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Percibimos la realidad a través de las sensaciones, no de los pensamientos."
+        }
+      ]
+    },
+    {
+      "titulo": "Un espacio de escucha sin juicio",
+      "foto": "/sesiones/bosque.jpg",
+      "cuerpo": [
+        {
+          "tipo": "parrafo",
+          "texto": "¿Te das permiso para hacer una pausa, respirar y escucharte?"
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Aquí te ofrezco un espacio de plena acogida, en el que comprender lo que estás viviendo, sin juicio, desde la amabilidad."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "A veces, necesitamos dejar de intentar resolverlo todo y permitirnos escuchar lo que sentimos. Basta con hacer espacio a lo que nos pasa, sin presionarnos para encontrarle un sentido."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Porque cuando dejamos de juzgar lo que sentimos y empezamos a escucharlo, algo cambia."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Podemos empezar a entender nuestras necesidades, recuperar el contacto con nosotros mismos y encontrar nuevas formas de relacionarnos con lo que estamos viviendo."
+        }
+      ]
+    },
+    {
+      "titulo": "Vivimos a contracorriente",
+      "foto": "/sesiones/ventana-luz.jpg",
+      "cuerpo": [
+        {
+          "tipo": "parrafo",
+          "texto": "La mayoría de personas vive peleando contra sí mismas y contra la vida."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Pero tú puedes aprender a usar la realidad a tu favor en lugar de oponerte a ella."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Puedes establecer una relación de colaboración con la vida, aprovechando lo que ocurre para avanzar y cosechar resultados más coherentes."
+        },
+        {
+          "tipo": "parrafo",
+          "texto": "Desde ahí, vivir se vuelve mucho más fácil, satisfactorio e incluso divertido."
+        }
+      ]
+    }
+  ],
+  "diferenciaTitulo": "¿Qué me diferencia?",
+  "diferenciaEntradilla": "Muchas personas ayudan a solucionar problemas. Yo te acompaño a transformar la relación con esos problemas.",
+  "diferenciaTexto": "Lo cierto es que cuando cambia la manera en la que miras y vives una dificultad, también se abre la posibilidad de un cambio interno mucho más profundo y estable. Es posible transformar las dificultades que aparecen en tu camino en los escalones que te conducen a una vida más consciente, más libre, más auténtica y más satisfactoria.",
+  "enlaceSaberMas": "Si quieres saber más"
+}

@@ -1,19 +1,24 @@
 import { BrandMark } from "../BrandMark/BrandMark";
 import { SiteFooter } from "../SiteFooter/SiteFooter";
 import { SiteNav } from "../SiteNav/SiteNav";
+import { tinaField, useAjustes, useContent } from "../../cms";
+import encuentros from "../../../content/encuentros.json";
+import { EncuentrosDocument, type EncuentrosQuery } from "../../../tina/__generated__/types";
 import styles from "./EncountersPage.module.css";
 
-const IN_PERSON = ["Taller “Los cuatro tejidos del cuerpo”", "Laboratorio de Presencia Y Creatividad", "Retiros"];
+const DATA = { encuentros } as unknown as EncuentrosQuery;
 
-const ONLINE = ["Espacio de meditación en grupo y escucha consciente", "Talleres grupales"];
+type Grupo = EncuentrosQuery["encuentros"]["grupo"];
 
-function OfferList({ title, offers }: { title: string; offers: string[] }) {
+function OfferList({ title, grupo, field }: { title: string; grupo: Grupo; field: "presencial" | "online" }) {
   return (
     <div className={styles.column}>
       <h3 className={styles.columnTitle}>{title}</h3>
       <ul className={styles.offers}>
-        {offers.map((offer) => (
-          <li key={offer}>{offer}</li>
+        {grupo?.[field]?.map((offer, i) => (
+          <li key={i} data-tina-field={tinaField(grupo, field, i)}>
+            {offer}
+          </li>
         ))}
       </ul>
     </div>
@@ -22,6 +27,10 @@ function OfferList({ title, offers }: { title: string; offers: string[] }) {
 
 /** One screen on one photo, as in Nico's layout: the intro, both kinds of encounter side by side, a way to ask. */
 export function EncountersPage() {
+  const page = useContent(EncuentrosDocument, "encuentros.json", DATA).encuentros;
+  const { grupo, contigo } = page;
+  const { telefono, tel } = useAjustes();
+
   return (
     <div className={styles.page}>
       <SiteNav light current="/encuentros/" />
@@ -30,44 +39,41 @@ export function EncountersPage() {
       </a>
       <main className={styles.main}>
         <h1 className="visually-hidden">Encuentros</h1>
-        <p className={styles.intro}>
-          En estos espacios de encuentro ofrezco diferentes experiencias para llevar tu desarrollo personal al
-          siguiente nivel.
+        <p className={styles.intro} data-tina-field={tinaField(page, "intro")}>
+          {page.intro}
         </p>
 
         <div className={styles.pair}>
           <section className={styles.block} id="en-grupo" aria-labelledby="en-grupo-title">
-            <h2 id="en-grupo-title" className={styles.heading}>
-              Espacios de encuentro en grupo
+            <h2 id="en-grupo-title" className={styles.heading} data-tina-field={tinaField(grupo, "titulo")}>
+              {grupo?.titulo}
             </h2>
-            <p className={styles.lead}>
-              Talleres presenciales y online en los que cultivamos la presencia como base para el desarrollo de
-              nuestra consciencia.
+            <p className={styles.lead} data-tina-field={tinaField(grupo, "entradilla")}>
+              {grupo?.entradilla}
             </p>
-            <OfferList title="Presencial" offers={IN_PERSON} />
-            <OfferList title="Online" offers={ONLINE} />
+            <OfferList title="Presencial" grupo={grupo} field="presencial" />
+            <OfferList title="Online" grupo={grupo} field="online" />
           </section>
 
           <section className={styles.block} id="contigo" aria-labelledby="contigo-title">
-            <h2 id="contigo-title" className={styles.heading}>
-              Espacios de encuentro contigo
+            <h2 id="contigo-title" className={styles.heading} data-tina-field={tinaField(contigo, "titulo")}>
+              {contigo?.titulo}
             </h2>
-            <p className={styles.lead}>Procesos que te llevarán a pasar de decir “estoy solo” a decir “estoy conmigo”.</p>
-            <p>
-              Son pequeñas aventuras para llevar a cabo a tu propio ritmo, cuyo objetivo es desarrollar una relación
-              más cercana, amable y consciente contigo mismo.
+            <p className={styles.lead} data-tina-field={tinaField(contigo, "entradilla")}>
+              {contigo?.entradilla}
             </p>
-            <p>
-              Propuestas para vivir desde casa un proceso de desarrollo personal, a través de prácticas diarias que te
-              invitan a explorar un aspecto concreto de tu vida.
-            </p>
+            {contigo?.parrafos?.map((paragraph, i) => (
+              <p key={i} data-tina-field={tinaField(paragraph, "texto")}>
+                {paragraph?.texto}
+              </p>
+            ))}
           </section>
         </div>
 
         <p className={styles.ask}>
-          ¿Quieres más información?
-          <a className={styles.phone} href="tel:+34679667357">
-            +34 679 667 357
+          <span data-tina-field={tinaField(page, "pregunta")}>{page.pregunta}</span>
+          <a className={styles.phone} href={tel}>
+            {telefono}
           </a>
         </p>
       </main>

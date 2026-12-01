@@ -1,0 +1,25 @@
+{
+  "intro": "En estos espacios de encuentro ofrezco diferentes experiencias para llevar tu desarrollo personal al siguiente nivel.",
+  "grupo": {
+    "titulo": "Espacios de encuentro en grupo",
+    "entradilla": "Talleres presenciales y online en los que cultivamos la presencia como base para el desarrollo de nuestra consciencia.",
+    "presencial": [
+      "Taller “Los cuatro tejidos del cuerpo”",
+      "Laboratorio de Presencia Y Creatividad",
+      "Retiros"
+    ],
+    "online": [
+      "Espacio de meditación en grupo y escucha consciente",
+      "Talleres grupales"
+    ]
+  },
+  "contigo": {
+    "titulo": "Espacios de encuentro contigo",
+    "entradilla": "Procesos que te llevarán a pasar de decir “estoy solo” a decir “estoy conmigo”.",
+    "parrafos": [
+      { "texto": "Son pequeñas aventuras para llevar a cabo a tu propio ritmo, cuyo objetivo es desarrollar una relación más cercana, amable y consciente contigo mismo." },
+      { "texto": "Propuestas para vivir desde casa un proceso de desarrollo personal, a través de prácticas diarias que te invitan a explorar un aspecto concreto de tu vida." }
+    ]
+  },
+  "pregunta": "¿Quieres más información?"
+}

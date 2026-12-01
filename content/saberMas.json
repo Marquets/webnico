@@ -1,0 +1,39 @@
+{
+  "partes": [
+    {
+      "parrafos": [
+        { "texto": "Todas y todos estamos expuestos a un montón de dificultades que aparecen en nuestro camino. Cuando llegan a nuestra vida, es normal que podamos sentirnos abrumados, estancados, bloqueados... hay momentos en los que tenemos la impresión de que hemos dejado de avanzar y que simplemente estamos repitiendo los mismos patrones, avanzando en círculos, volviendo una y otra vez a las mismas situaciones." },
+        { "texto": "A veces dejamos de ver el camino y solo podemos ver las dificultades." },
+        { "texto": "Es muy fácil pensar que solo nos sentiremos mejor cuando algo cambie de forma radical y nuestra atención se dirige por completo hacia todo aquello que no funciona, tanto a alrededor nuestro como dentro de nosotros mismos." },
+        { "texto": "Sin darnos cuenta, dedicamos una enorme cantidad de energía a luchar contra aquello que ya está ocurriendo. Y eso nos agota profundamente. Además es precisamente esa lucha la que suele mantener la situación estancada y nos impide evolucionar." }
+      ]
+    },
+    {
+      "parrafos": [
+        { "texto": "Estos momentos de crisis, que a menudo nos pueden parecer un callejón sin salida, son en realidad grandes oportunidades de crecimiento, a través de las cuales la vida nos obliga a detenernos, mirar de frente la situación y empezar a cultivar un cambio profundo." },
+        { "texto": "Cuando empezamos a mirar lo que estamos viviendo con mayor claridad y aprendemos a reconocer la realidad tal y como es, podemos dejar de agotarnos inútilmente intentando controlar todo aquello que no está en nuestra mano." },
+        { "texto": "Entonces, esa energía que antes gastábamos en resistir, se vuelve disponible y nos permite desarrollar nuevas formas de relacionarnos con la vida, con nosotros mismos y con los demás." },
+        { "texto": "Lo de afuera cambiará sin duda, a su ritmo. Pero el trabajo empieza por un cambio interno. Lo que de verdad está en nuestra mano es a la vez lo más importante: desde dónde nos estamos relacionando con lo que está sucediendo." },
+        { "texto": "Aunque quizás no lo sepas, en este momento ya tienes dentro de ti un montón de capacidades disponibles para mejorar tu vida." },
+        { "texto": "Mi labor consiste en ayudarte a reconocer esas capacidades y a transformarlas en habilidades que puedas poner en práctica en tu día a día." },
+        { "texto": "Te ofrezco un espacio en el que poder hablar sin prisa y mirar tu situación con perspectiva. Un lugar en el que poder ser tú, tal como eres ahora, sin juicio, y dónde poder desarrollar una relación más amable y consciente contigo." },
+        { "texto": "Desde ahí, todo lo demás sucede de forma natural." }
+      ]
+    }
+  ],
+  "comoSonTitulo": "¿Cómo son las sesiones?",
+  "comoSon": [
+    "Duran 1 hora",
+    "Se hacen online a través de video-llamada",
+    "Son individuales y totalmente confidenciales"
+  ],
+  "tarifasTitulo": "Tarifas",
+  "tarifasIntro": "Te ofrezco una primera video-llamada de consulta gratuita, sin compromiso.",
+  "precios": [
+    { "concepto": "Sesión", "precio": "50€" },
+    { "concepto": "Bono de 4 sesiones", "precio": "180€" }
+  ],
+  "pago": "Puedes abonarlas por bizum o por transferencia.",
+  "boton": "Hablemos",
+  "enlaceVolver": "Volver a sesiones de terapia"
+}
