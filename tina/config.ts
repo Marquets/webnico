@@ -99,7 +99,8 @@ export default defineConfig({
   token: process.env.TINA_TOKEN,
 
   build: { outputFolder: "admin", publicFolder: "public" },
-  media: { tina: { mediaRoot: "uploads", publicFolder: "public" } },
+  // The site's photos live in public/<page>/, so the media library starts at public/ itself.
+  media: { tina: { mediaRoot: "", publicFolder: "public" } },
 
   schema: {
     collections: [
