@@ -18,7 +18,7 @@ describe("SessionsPage", () => {
 
     await user.click(screen.getByRole("button", { name: /cómo sé si esto es para mí/i }));
     const dialog = screen.getByRole("dialog", { name: /cómo sé si esto es para mí/i });
-    expect(dialog).toHaveTextContent(/te sientes sin energía y no sabes por qué/i);
+    expect(dialog).toHaveTextContent(/estás lidiando con algún tipo de dependencia/i);
 
     await user.click(screen.getByRole("button", { name: /cerrar/i }));
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();

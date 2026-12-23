@@ -15,7 +15,7 @@ describe("EncountersPage offers", () => {
   it("presents both kinds of encounter together and a number to ask", () => {
     render(<EncountersPage />);
 
-    expect(screen.getByRole("heading", { name: /espacios de encuentro en grupo/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /espacios de encuentro personales/i })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /espacios de encuentro contigo/i })).toBeInTheDocument();
     expect(screen.getByText(/talleres grupales/i)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /679 667 357/ })).toHaveAttribute("href", "tel:+34679667357");
