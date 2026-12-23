@@ -17,6 +17,9 @@ export type CausticParams = {
   pulsePeriod: number;
   pulseX: number;
   pulseY: number;
+  /** Hidden water simulated round the screen, as a fraction of each side. Waves run off the screen into it and
+   *  die in its edge sponge out of sight, so nothing bounces back. Size edgeWidth to cover it. */
+  overscan: number;
   ghost: boolean;
   ghostFade: number;
   ghostSpeed: number;
@@ -94,6 +97,7 @@ export const CAUSTIC_DEFAULTS: CausticParams = {
   pulsePeriod: 0,
   pulseX: 0.5,
   pulseY: 0.5,
+  overscan: 0,
 
   ghost: true,
   ghostFade: 1.5,
@@ -206,6 +210,7 @@ export const RENDER_UNIFORMS: Slot[] = [
   ["octaves", "i"], ["lacunarity", "f"], ["gain", "f"],
   ["exposure", "f"], ["grain", "f"], ["gamma", "f"],
   ["vigOuter", "f"], ["vigInner", "f"], ["vigDark", "f"], ["vigBright", "f"],
+  ["overscan", "f"],
 ];
 
 export const uName = (key: string) => "u" + key[0].toUpperCase() + key.slice(1);
@@ -290,11 +295,13 @@ vec3 sand(vec2 uv){
 }
 void main(){
   vec2 uv = vUv, t = uTexel;
-  float hc = texture(uState, uv).r;
-  float hl = texture(uState, uv - vec2(t.x, 0.0)).r, hr = texture(uState, uv + vec2(t.x, 0.0)).r;
-  float hu = texture(uState, uv + vec2(0.0, t.y)).r, hd = texture(uState, uv - vec2(0.0, t.y)).r;
-  float hpp = texture(uState, uv + t).r, hmm = texture(uState, uv - t).r;
-  float hpm = texture(uState, uv + vec2(t.x, -t.y)).r, hmp = texture(uState, uv + vec2(-t.x, t.y)).r;
+  // The screen is the middle of the simulated water; the overscan round it stays out of sight.
+  vec2 s = (uv + uOverscan) / (1.0 + 2.0 * uOverscan);
+  float hc = texture(uState, s).r;
+  float hl = texture(uState, s - vec2(t.x, 0.0)).r, hr = texture(uState, s + vec2(t.x, 0.0)).r;
+  float hu = texture(uState, s + vec2(0.0, t.y)).r, hd = texture(uState, s - vec2(0.0, t.y)).r;
+  float hpp = texture(uState, s + t).r, hmm = texture(uState, s - t).r;
+  float hpm = texture(uState, s + vec2(t.x, -t.y)).r, hmp = texture(uState, s + vec2(-t.x, t.y)).r;
   float hx = (hr - hl) * 0.5, hy = (hu - hd) * 0.5;
   float hxx = hr - 2.0 * hc + hl, hyy = hu - 2.0 * hc + hd, hxy = (hpp - hpm - hmp + hmm) * 0.25;
 

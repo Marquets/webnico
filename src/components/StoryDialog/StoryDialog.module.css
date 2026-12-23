@@ -35,8 +35,9 @@
 .title {
   margin: 0 2rem 1.5rem 0;
   font-family: var(--hand);
-  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-size: clamp(1.25rem, 3vw, 2.2rem);
   line-height: 1.2;
+  text-wrap: balance;
   animation: rise 0.6s ease 0.25s both;
 }
 
@@ -52,8 +53,9 @@
 .subheading {
   margin: 1.8rem 0 0.6rem;
   font-family: var(--hand);
-  font-size: clamp(1.15rem, 1.6vw, 1.35rem);
+  font-size: clamp(1rem, 1.6vw, 1.35rem);
   line-height: 1.35;
+  text-wrap: balance;
 }
 
 .list {
@@ -68,18 +70,16 @@
   padding-left: 1.4rem;
 }
 
-/* A small drawn wave instead of a bullet, echoing the logo. */
 .list li::before {
   content: "";
   position: absolute;
-  left: 0;
-  top: 0.8em;
-  width: 0.8rem;
+  left: 0.35rem;
+  top: 0.78em;
+  width: 0.3rem;
   height: 0.3rem;
+  border-radius: 50%;
   background: currentColor;
   opacity: 0.55;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 6'%3E%3Cpath d='M1 4c2-3 4-3 6 0s4 3 6 0' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E")
-    center / contain no-repeat;
 }
 
 .close {
@@ -124,6 +124,23 @@
   from {
     opacity: 0;
     transform: translateY(0.6rem);
+  }
+}
+
+/* On a phone the panel takes nearly the whole width, so the titles keep to two lines. */
+@media (max-width: 480px) {
+  .dialog {
+    width: calc(100vw - 1.5rem);
+  }
+
+  .panel {
+    padding-inline: 1rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .title {
+    font-size: 1.1rem;
   }
 }
 

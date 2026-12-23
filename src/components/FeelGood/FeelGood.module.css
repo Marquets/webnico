@@ -3,7 +3,10 @@
   scroll-snap-align: start;
 }
 
+/* Where Nico starts on screen. The photo (2561x985) covers the band anchored at 88%, and he begins at 69% of its
+   width, so this follows him whatever the window's shape. */
 .band {
+  --nico: min(calc(88vw - 49.4svh), 69vw);
   position: relative;
   height: 100svh;
 }
@@ -17,12 +20,13 @@
   background-position: 88% center;
 }
 
-/* Sits on the bare wall, clear of Nicolás on the right. */
+/* Sits on the bare wall, ending a little before Nico; when the wall narrows it slides left rather than run onto him. */
 .copy {
   position: absolute;
   top: 50%;
-  left: 18%;
-  width: min(52%, 34rem);
+  left: max(var(--gutter), min(18%, var(--nico) - 2rem - 34rem));
+  right: calc(100% - var(--nico) + 2rem);
+  max-width: 34rem;
   transform: translateY(-50%);
   color: #fff;
   text-shadow: 0 1px 14px rgba(10, 8, 6, 0.55);
@@ -34,8 +38,8 @@
   line-height: 1.35;
 }
 
-/* Portrait crops to Nicolás, so the text drops to the foot of the photo over a shade. */
-@media (max-width: 640px) {
+/* Narrow or squarish windows leave too little wall, so the text drops to the foot of the photo over a shade. */
+@media (max-width: 640px), (max-aspect-ratio: 11/10) {
   .band {
     display: flex;
     align-items: flex-end;
@@ -49,8 +53,10 @@
     position: relative;
     top: auto;
     left: auto;
+    right: auto;
     transform: none;
     width: 100%;
+    max-width: none;
     padding: 5rem 1.5rem 2.5rem;
     background: linear-gradient(to bottom, transparent, rgba(10, 8, 6, 0.6));
   }

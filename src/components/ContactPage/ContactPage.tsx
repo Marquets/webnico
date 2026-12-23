@@ -24,7 +24,8 @@ function Tile({ n, children }: { n: number; children?: ReactNode }) {
 export function ContactPage() {
   const page = useContent(ContactoDocument, "contacto.json", DATA).contacto;
   const { escribimos, vemos } = page;
-  const { telefono, tel, whatsapp, email } = useAjustes();
+  const { nombre, telefono, tel, whatsapp, email } = useAjustes();
+  const vcard = `BEGIN:VCARD\nVERSION:3.0\nFN:${nombre}\nTEL;TYPE=CELL:${telefono}\nEMAIL:${email}\nEND:VCARD`;
 
   return (
     <div className={styles.page}>
@@ -54,8 +55,11 @@ export function ContactPage() {
               <h2 id="llamamos" className={styles.wayTitle} data-tina-field={tinaField(page, "llamamos")}>
                 {page.llamamos}
               </h2>
-              <a className={styles.action} href={tel}>
+              <a className={styles.phone} href={tel}>
                 {telefono}
+              </a>
+              <a className={styles.action} href={`data:text/vcard;charset=utf-8,${encodeURIComponent(vcard)}`} download="nico-aguilera.vcf">
+                Guardar contacto
               </a>
             </section>
           </Tile>
@@ -94,10 +98,10 @@ export function ContactPage() {
           </Tile>
 
           <Tile n={7} />
-          <Tile n={8} />
-          <Tile n={9}>
+          <Tile n={8}>
             <BrandMark className={styles.stamp} />
           </Tile>
+          <Tile n={9} />
         </div>
       </main>
       <SiteFooter />

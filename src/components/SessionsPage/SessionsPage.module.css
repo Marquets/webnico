@@ -28,13 +28,15 @@
   background-color: var(--sea);
 }
 
+/* In Nico's hand, like a note he left for you. */
 .intro {
   grid-row: 1;
   display: grid;
   gap: 1.2rem;
   max-width: 34rem;
-  font-size: clamp(0.98rem, 1.25vw, 1.12rem);
-  line-height: 1.8;
+  font-family: var(--hand);
+  font-size: clamp(1.1rem, 1.6vw, 1.4rem);
+  line-height: 1.5;
   text-shadow: 0 1px 14px rgba(6, 16, 24, 0.6);
 }
 
@@ -76,7 +78,6 @@
 
 .question {
   position: relative;
-  max-width: 14rem;
   padding: 0.4rem 0;
   border: 0;
   background: none;
@@ -86,6 +87,7 @@
   line-height: 1.3;
   text-align: center;
   text-shadow: 0 1px 14px rgba(6, 16, 24, 0.7);
+  text-wrap: balance;
   cursor: pointer;
 }
 
@@ -136,7 +138,7 @@
   aspect-ratio: 1;
   display: grid;
   place-items: center;
-  padding: clamp(1rem, 3vw, 2.5rem);
+  padding: clamp(0.75rem, 2vw, 2.5rem);
   overflow: hidden;
   border: 0;
   background: var(--sea);
@@ -176,11 +178,13 @@
 }
 
 .tileTitle {
-  max-width: 13rem;
   font-family: var(--hand);
-  font-size: clamp(1.05rem, 2vw, 1.6rem);
+  font-size: clamp(1rem, 1.95vw, 1.85rem);
   line-height: 1.25;
   letter-spacing: 0.04em;
+  /* The font ships in one weight only; a stroke thickens it without faux-bold smearing. */
+  -webkit-text-stroke: 0.035em currentColor;
+  text-wrap: balance;
   text-transform: uppercase;
   text-align: center;
   transition:
@@ -201,13 +205,13 @@
   display: grid;
   place-items: center;
   padding: clamp(6rem, 10vw, 8rem) var(--gutter);
-  background: var(--sea);
+  background: #234a66;
 }
 
 .differenceCopy {
   display: grid;
   gap: 1.4rem;
-  max-width: 50rem;
+  max-width: 42rem;
   text-align: center;
   font-size: clamp(1rem, 1.3vw, 1.15rem);
   line-height: 1.8;
@@ -297,13 +301,59 @@
   }
 }
 
-@media (max-width: 700px) {
+/* The square photo is shown whole and everything on it is sized off its width, so the words always land on
+   the same patch of water however wide the window is. */
+@media (min-width: 701px) {
   .hero {
-    min-height: 150svh;
+    container-type: inline-size;
+    /* auto: the square grows instead of letting the questions spill onto the grid when the words need more room. */
+    min-height: auto;
+    aspect-ratio: 1;
+    padding: 11cqw var(--gutter) 6cqw;
   }
 
+  .intro {
+    max-width: 40cqw;
+    font-size: max(1.1rem, 1.55cqw);
+  }
+
+  /* Left of centre, on the dark face of the wave and clear of its white foam. */
+  .lead {
+    justify-self: start;
+    margin-left: 12cqw;
+    max-width: 36cqw;
+    font-size: max(1.35rem, 2.1cqw);
+  }
+
+  .questions {
+    row-gap: 10cqw;
+  }
+
+  .question {
+    font-size: max(1.15rem, 1.65cqw);
+  }
+}
+
+@media (max-width: 700px) {
+  /* The tall crop moves left so the white foam stays out from under the words. On wider tablets the foam still
+     shows, from about 28.5svh + 38vw across (57% of the 150svh-wide photo at 38%), so the words stop short of it. */
+  .hero {
+    min-height: 150svh;
+    padding-right: max(var(--gutter), calc(62vw - 28.5svh + 1.5rem));
+    background-position: center, 38% center;
+  }
+
+  .tileTitle {
+    font-size: clamp(1.1rem, 5vw, 1.4rem);
+  }
+
+  /* Two across would break the titles into three or four lines, so on a phone they run one under another. */
   .grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: 1fr;
+  }
+
+  .tile {
+    aspect-ratio: 16 / 9;
   }
 
   .questions {

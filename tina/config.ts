@@ -116,7 +116,6 @@ export default defineConfig({
         texto("frase", "Frase junto a la foto", true),
         texto("lema", "Frase sobre la orilla", true),
         texto("pregunta", "Pregunta final", true),
-        texto("boton", "Texto del botón"),
       ]),
       pagina("sesiones", "Sesiones de terapia", "/sesiones/", [
         parrafos("intro", "Introducción"),

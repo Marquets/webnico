@@ -1,23 +1,54 @@
 .footer {
   position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 1rem clamp(1rem, 3vw, 2.5rem);
+  display: grid;
+  justify-items: center;
+  gap: 0.9rem;
   padding: clamp(1.5rem, 3vw, 2rem) var(--gutter);
   border-top: 1px solid rgba(255, 255, 255, 0.35);
   color: #fff;
+  text-align: center;
   text-shadow: 0 1px 8px rgba(38, 26, 16, 0.35);
 }
 
-.name {
-  opacity: 0.8;
-}
-
+/* The same hand as the menu at the top, a little larger. */
 .links {
   display: flex;
   flex-wrap: wrap;
-  gap: clamp(1rem, 3vw, 2.5rem);
+  justify-content: center;
+  gap: 0.6rem clamp(1.25rem, 3.5vw, 3rem);
+  font-family: var(--hand);
+  font-size: clamp(0.95rem, 1.4vw, 1.2rem);
+  letter-spacing: 0.08em;
+  -webkit-text-stroke: 0.04em currentColor;
+  text-transform: uppercase;
+}
+
+.links a {
+  white-space: nowrap;
   opacity: 0.9;
+  transition: opacity 0.25s ease;
+}
+
+.links a:hover,
+.links a:focus-visible {
+  opacity: 1;
+}
+
+.name {
+  font-family: var(--hand);
+  font-size: clamp(0.95rem, 1.2vw, 1.1rem);
+  letter-spacing: 0.04em;
+  opacity: 0.85;
+}
+
+.footer .email {
+  font-size: 0.75rem;
+  opacity: 0.75;
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .links a {
+    transition: none;
+  }
 }

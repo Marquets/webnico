@@ -1,10 +1,22 @@
+/* Never shorter than the sand photo (1834/2800 of its width), so on wide, short windows the shoreline
+   stays clear of the invitation at the foot. */
 .tagline {
   position: relative;
-  min-height: 100svh;
+  min-height: max(100svh, 65.5vw);
   scroll-snap-align: start;
   display: grid;
   grid-template-rows: 1fr auto;
   overflow: hidden;
+  isolation: isolate;
+}
+
+/* The dry sand is light, so it darkens a little towards the foot where the white text sits. */
+.tagline::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 40%, rgba(50, 32, 18, 0.45));
+  pointer-events: none;
 }
 
 .content {
@@ -18,6 +30,7 @@
 
 .shore {
   position: absolute;
+  z-index: -1;
   inset: 0;
   width: 100%;
   height: 100%;
@@ -32,12 +45,13 @@
 }
 
 /* The curved line is read by screen readers from here; it only shows on phones. */
+/* Sized off the width so the phrase always fits on two lines. */
 .text {
   position: relative;
-  max-width: 22ch;
   font-family: var(--hand);
-  font-size: clamp(1.8rem, 4.6vw, 3.8rem);
+  font-size: clamp(0.95rem, 4.6vw, 2.2rem);
   line-height: 1.25;
+  text-wrap: balance;
   text-align: center;
   color: #fff;
   text-shadow: 0 2px 18px rgba(38, 26, 16, 0.45);
@@ -54,38 +68,21 @@
 }
 
 .question {
-  max-width: 30ch;
-  font-size: clamp(1.05rem, 1.6vw, 1.35rem);
+  max-width: 44ch;
+  font-size: clamp(0.95rem, 1.6vw, 1.35rem);
   line-height: 1.25;
-}
-
-.talk {
-  padding: 0.45rem 1.4rem;
-  border: 1.5px solid currentColor;
-  border-radius: 999px;
-  font-family: var(--hand);
-  font-size: clamp(0.9rem, 1.2vw, 1.05rem);
-  letter-spacing: 0.06em;
-  transition: background 0.25s ease, color 0.25s ease, text-shadow 0.25s ease;
-}
-
-.talk:hover,
-.talk:focus-visible {
-  background: #fff;
-  color: var(--wash-black);
-  text-shadow: none;
+  text-wrap: balance;
 }
 
 .phone {
-  font-size: clamp(0.8rem, 1vw, 0.9rem);
+  font-size: clamp(0.95rem, 1.4vw, 1.2rem);
   letter-spacing: 0.08em;
-  opacity: 0.9;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .talk {
-    transition: none;
-  }
+.phone:hover,
+.phone:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
 }
 
 @media (min-width: 761px) {

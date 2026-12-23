@@ -41,7 +41,7 @@
 }
 
 .olive {
-  background: #a9ae8c;
+  background: #c3c7a8;
 }
 
 .lavender {
@@ -83,9 +83,10 @@
   font-size: 1.25em;
 }
 
+/* Portraits in a wide box: keep the face, which sits in the upper part of the photo. */
 .photo {
   min-height: 24rem;
-  background: var(--photo) center / cover no-repeat;
+  background: var(--photo) center 20% / cover no-repeat;
 }
 
 /* Two bubbles of light; each opens its answer. */
@@ -101,9 +102,9 @@
   position: relative;
   display: grid;
   place-items: center;
-  width: clamp(10rem, 15vw, 13rem);
+  width: clamp(11.5rem, 16vw, 14rem);
   aspect-ratio: 1;
-  padding: 1.2rem;
+  padding: 0.9rem;
   overflow: hidden;
   border: 0;
   border-radius: 50%;

@@ -11,12 +11,16 @@ import styles from "./Hero.module.css";
 const OPEN_WATER = {
   ambient: false,
   propagation: 0.08,
-  pulsePeriod: 1.6,
+  pulsePeriod: 2.4,
   pulseX: 0.5,
   pulseY: 0.5,
   ambientStrength: 0.045,
   ambientRadius: 0.02,
   damping: 0.999,
+  // Rings run off the screen into hidden water and fade there, so they never bounce back into view.
+  overscan: 0.4,
+  edgeWidth: 0.22,
+  edgeDamp: 0.985,
   ghost: false,
 
   causticA: 15,
@@ -54,7 +58,7 @@ export function Hero() {
 
   return (
     <header className={styles.hero} id="top">
-      <CausticPool className={styles.water} height="100%" resolution={512} params={OPEN_WATER} />
+      <CausticPool className={styles.water} height="100%" resolution={928} params={OPEN_WATER} />
       <h1 className="visually-hidden">Nicolás Aguilera Velasco — terapeuta transpersonal</h1>
       <a
         className={`${styles.mark} ${compact ? styles.markCompact : ""}`}

@@ -9,9 +9,9 @@ describe("Tagline", () => {
     expect(screen.getByText(/amabilidad, calma y libertad/i, { selector: "p" })).toBeInTheDocument();
   });
 
-  it("invites a call to the phone number", () => {
+  it("opens WhatsApp from the phone number", () => {
     render(<Tagline />);
 
-    expect(screen.getByRole("link", { name: /hablemos/i })).toHaveAttribute("href", "tel:+34679667357");
+    expect(screen.getByRole("link", { name: "+34 679 667 357" })).toHaveAttribute("href", "https://wa.me/34679667357");
   });
 });

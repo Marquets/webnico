@@ -72,7 +72,7 @@
   opacity: 1;
 }
 
-/* The page you are on, written large in the middle; it draws itself in on arrival. */
+/* The page you are on, written large in the middle; it settles in on arrival. */
 .title {
   position: absolute;
   left: 50%;
@@ -84,27 +84,6 @@
   text-transform: uppercase;
   white-space: nowrap;
   animation: arrive 1.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.2s both;
-}
-
-.underline {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -0.7em;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-}
-
-.underline path {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.4;
-  stroke-linecap: round;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  opacity: 0.8;
-  animation: draw 1.4s ease 1s forwards;
 }
 
 /* With a title in the middle, the rest of the sections step aside to the right. */
@@ -122,21 +101,19 @@
   }
 }
 
-@keyframes draw {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .title,
-  .underline path {
+  .title {
     animation: none;
-    stroke-dashoffset: 0;
   }
 }
 
 @media (max-width: 780px) {
+  /* With a page title beside the logo there is no room left, so the other sections drop to a second row. */
+  .nav {
+    flex-wrap: wrap;
+    row-gap: 0.5rem;
+  }
+
   /* Clear of the logo parked on the left. */
   .title {
     position: static;

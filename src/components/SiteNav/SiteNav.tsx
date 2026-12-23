@@ -25,19 +25,21 @@ export function SiteNav({ light = false, current }: SiteNavProps) {
     const update = () => {
       const y = window.scrollY;
       const past = y > window.innerHeight * 0.82;
+      // A page title would run into the copy below it, so it leaves as soon as the page moves.
+      const leaves = current ? y > window.innerHeight * 0.08 : past;
       setPastHero(past);
       // Gone once the hero is behind, back as soon as the page moves up again.
       if (Math.abs(y - previous) > 4) {
-        setHidden(past && y > previous);
+        setHidden(leaves && y > previous);
         previous = y;
-      } else if (!past) {
+      } else if (!leaves) {
         setHidden(false);
       }
     };
     update();
     window.addEventListener("scroll", update, { passive: true });
     return () => window.removeEventListener("scroll", update);
-  }, []);
+  }, [current]);
 
   const here = LINKS.find((link) => link.href === current);
 
@@ -50,9 +52,6 @@ export function SiteNav({ light = false, current }: SiteNavProps) {
       {here && (
         <a className={styles.title} href={here.href} aria-current="page" tabIndex={hidden ? -1 : undefined}>
           {here.label}
-          <svg className={styles.underline} viewBox="0 0 240 8" aria-hidden="true">
-            <path d="M3 4c10-4 20-4 29 0s19 4 29 0 19-4 29 0 19 4 29 0 19-4 29 0 19 4 29 0 19-4 29 0 19 4 29 0" pathLength="1" />
-          </svg>
         </a>
       )}
       <div className={`${styles.links} ${here ? styles.aside : ""}`}>

@@ -29,7 +29,9 @@
   bottom: 12%;
   transform: translateX(-50%);
   margin: 0;
-  max-width: 16rem;
+  /* Its own width, not what is left right of 41%, so it never breaks into three lines on a narrow phone. */
+  width: max-content;
+  max-width: min(16rem, 90vw);
   color: #26332c;
   font-family: var(--hand);
   font-size: clamp(1rem, 1.7vw, 1.45rem);
@@ -53,7 +55,11 @@
   text-shadow: 0 1px 10px rgba(90, 50, 30, 0.35);
 }
 
+/* A soft shade in the middle of the tile, behind the white text; the edges still meet the tiles around them. */
 .filled {
+  background:
+    radial-gradient(closest-side, rgba(80, 40, 22, 0.4), transparent),
+    var(--tile) center / cover no-repeat;
   transition: filter 0.6s ease;
 }
 
@@ -64,7 +70,7 @@
 }
 
 .intro {
-  max-width: 14rem;
+  max-width: 18rem;
   margin: 0;
   font-family: var(--hand);
   font-size: clamp(1rem, 1.6vw, 1.35rem);
@@ -118,6 +124,18 @@
   text-shadow: none;
 }
 
+.phone {
+  font-size: clamp(1.1rem, 1.7vw, 1.45rem);
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.phone:hover,
+.phone:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
 .stamp {
   width: min(70%, 11rem);
   opacity: 0.85;
@@ -130,8 +148,35 @@
   }
 }
 
-/* On a phone the empty tiles go and the three ways stack. */
+/* The photo is shown whole and the line on the table is sized off its width, so it never slides off the table. */
+@media (min-width: 701px) {
+  .hero {
+    container-type: inline-size;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 1002 / 564;
+  }
+
+  .motto {
+    max-width: 26cqw;
+    font-size: max(0.95rem, 1.7cqw);
+  }
+}
+
+/* On a phone the empty tiles go and the three ways stack. The photo keeps a fixed height, so it is always
+   53.3rem wide (30rem at 1002:564) and cropped at 35%; the line is pinned to 41% of the photo, the free strip of
+   table between the two hands' shadows. */
 @media (max-width: 700px) {
+  .hero {
+    height: 30rem;
+    min-height: 0;
+  }
+
+  .motto {
+    left: calc(35% + 53.3rem * (0.41 - 0.35));
+    max-width: 15rem;
+  }
+
   .floor {
     grid-template-columns: 1fr;
   }

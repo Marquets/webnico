@@ -26,4 +26,12 @@ describe("SiteNav", () => {
     scrollTo(window.innerHeight * 0.9);
     expect(nav).toHaveAttribute("aria-hidden", "false");
   });
+
+  it("takes a page title away as soon as the page scrolls down", () => {
+    scrollTo(0);
+    const { container } = render(<SiteNav current="/sesiones/" />);
+
+    scrollTo(window.innerHeight * 0.2);
+    expect(container.querySelector("nav")).toHaveAttribute("aria-hidden", "true");
+  });
 })

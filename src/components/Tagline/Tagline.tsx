@@ -13,7 +13,7 @@ type TaglineProps = {
 
 export function Tagline({ children }: TaglineProps) {
   const inicio = useInicio();
-  const { telefono, tel } = useAjustes();
+  const { telefono, whatsapp } = useAjustes();
 
   return (
     <div className={styles.tagline}>
@@ -39,10 +39,7 @@ export function Tagline({ children }: TaglineProps) {
           <h2 className={styles.question} data-tina-field={tinaField(inicio, "pregunta")}>
             {inicio.pregunta}
           </h2>
-          <a className={styles.talk} href={tel} data-tina-field={tinaField(inicio, "boton")}>
-            {inicio.boton}
-          </a>
-          <a className={styles.phone} href={tel}>
+          <a className={styles.phone} href={whatsapp} target="_blank" rel="noreferrer">
             {telefono}
           </a>
         </div>

@@ -42,6 +42,17 @@ Empezar por **Sesiones**: es la página con más texto y sirve de prueba antes d
 Hechos los pasos 1, 2, 3 y 5 en todas las páginas: los textos y fotos están en `content/*.json`, el esquema en `tina/config.ts` y cada página usa `useTina` (clic sobre la web → abre su campo).
 Falta el paso 4: crear el proyecto en TinaCloud y poner `NEXT_PUBLIC_TINA_CLIENT_ID` y `TINA_TOKEN` en Netlify. Hasta entonces `npm run build` falla, porque `tinacms build` necesita esas claves.
 
+### Fotos en el admin
+Las fotos son «repo-based media»: `media.tina` con `publicFolder: "public"` y `mediaRoot: ""`, así que todo `public/` es la mediateca. Para que Nico pueda cambiarlas:
+
+1. Haz commit y push a `main` de todas las fotos. Una foto que no está en GitHub (p. ej. `public/sesiones/horizonte.jpg` o `surfers.jpg` sin commit) no le llega a TinaCloud ni a Netlify.
+2. Tina solo sincroniza la mediateca de la rama por defecto (`main`), y solo cuando `tina/config.ts` ya está en ella. En el panel del proyecto en app.tina.io, abre la pestaña **Media** y pulsa sincronizar. Así se arreglan las fotos que salían con 404 en `assets.tina.io`.
+3. Pon `NEXT_PUBLIC_TINA_CLIENT_ID` y `TINA_TOKEN` en Netlify (paso 4). Sin ellos no se publica nada de lo que se guarda.
+4. Para cambiar una foto, Nico pulsa el campo de la foto, sube la nueva y elige «Guardar». La foto queda en `public/…` y el campo apunta a `/carpeta/nombre.jpg`. Netlify la publica en 1–2 minutos.
+5. Nombres de archivo en minúsculas, sin espacios ni tildes (`mar-calma.jpg`). El gestor no renombra ni recorta: hay que subir otra foto.
+
+Mientras no se sincronice, `localPhoto()` (en `src/cms.ts`) quita el prefijo `assets.tina.io`. Por eso una foto recién subida no sale en la vista previa hasta el siguiente deploy. Cuando el paso 2 funcione, se puede probar a quitarlo para ver la foto nueva al momento.
+
 ### Probar en local
 `tinacms` falla si la ruta del proyecto tiene espacios (`my things`). Hay que pasarle una ruta sin espacios a través de un enlace simbólico:
 

@@ -34,7 +34,7 @@ export type CausticPoolProps = {
   preset?: keyof typeof CAUSTIC_PRESETS;
   params?: Partial<CausticParams>;
   /** Simulation grid. 512 is lovely and costs four times 256. */
-  resolution?: 128 | 256 | 512;
+  resolution?: 128 | 256 | 512 | 928;
   className?: string;
 };
 
@@ -198,8 +198,11 @@ export function CausticPool({
 
     const dropData = new Float32Array(MAX_DROPS * 4);
     let queued: number[][] = [];
+    // Drops are placed in screen terms and land in the larger simulated water around it.
     const drop = (x: number, y: number, strength: number, radius: number) => {
-      if (queued.length < MAX_DROPS) queued.push([x, y, strength, radius]);
+      const o = paramsRef.current.overscan;
+      const k = 1 + 2 * o;
+      if (queued.length < MAX_DROPS) queued.push([(x + o) / k, (y + o) / k, strength, radius / k]);
     };
     const flushDrops = () => {
       const count = Math.min(queued.length, MAX_DROPS);
